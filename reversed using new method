@@ -1,0 +1,66 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        Node head=null;
+        Node temp=null;
+        System.out.println("Enter elements:");
+        for(int i=0;i<n;i++)
+        {
+        
+        int val=sc.nextInt();
+        Node nn=new Node(val);
+        if(head==null)
+        {
+            head=nn;
+            temp=nn;
+        }
+        else
+        {
+            temp.next=nn;
+            temp=nn;
+        
+        }
+        }
+        Node t=head;
+        while(t!=null)
+        {
+            System.out.print(t.data+" ");
+            t=t.next;
+        }
+        System.out.println("\nAfter revsersing:");
+        head=rev(head);
+        Node d=head;
+        while(d!=null)
+        {
+            System.out.print(d.data+" ");
+            d=d.next;
+        }
+    }
+    public static Node rev(Node head)
+    {
+       Node prev=null;
+       Node c=head;
+       while(c!=null)
+       {
+           Node s=c.next;
+           c.next=prev;
+           prev=c;
+           c=s;
+       }
+       head=prev;
+       return head;
+       
+    }
+
+}
+class Node{
+    int data;
+    Node next;
+    Node(int val)
+    {
+        data=val;
+        next=null;
+    }
+}
